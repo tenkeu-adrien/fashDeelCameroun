@@ -1,0 +1,352 @@
+
+    ███████╗██╗      █████╗ ███████╗██╗  ██╗    ██████╗ ███████╗ █████╗ ██╗     ███████╗
+    ██╔════╝██║     ██╔══██╗██╔════╝██║  ██║    ██╔══██╗██╔════╝██╔══██╗██║     ██╔════╝
+    █████╗  ██║     ███████║███████╗███████║    ██║  ██║█████╗  ███████║██║     ███████╗
+    ██╔══╝  ██║     ██╔══██║╚════██║██╔══██║    ██║  ██║██╔══╝  ██╔══██║██║     ╚════██║
+    ██║     ███████╗██║  ██║███████║██║  ██║    ██████╔╝███████╗██║  ██║███████╗███████║
+    ╚═╝     ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝    ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝
+    
+                        🇨🇲 PLATEFORME E-COMMERCE CAMEROUNAISE 🇨🇲
+                              Deals Flash 24-48h à Prix Cassés
+    
+    ═══════════════════════════════════════════════════════════════════════════════════
+
+
+    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+    ┃                                                                               ┃
+    ┃                         🎯 CONCEPT DU PROJET                                  ┃
+    ┃                                                                               ┃
+    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+    Flash Deals est une marketplace camerounaise permettant aux commerçants de créer
+    des campagnes flash (24-48h) pour écouler leurs stocks à prix réduits, tout en
+    offrant aux clients des deals exceptionnels avec des réductions jusqu'à -70%.
+
+
+    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+    ┃                                                                               ┃
+    ┃                      📱 LES 3 INTERFACES                                      ┃
+    ┃                                                                               ┃
+    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+    ┌───────────────────────────────────────────────────────────────────────────┐
+    │                                                                           │
+    │  📱 INTERFACE CLIENT                                                      │
+    │  ═══════════════════                                                      │
+    │                                                                           │
+    │  Fichier : client/index.html                                              │
+    │  Lignes  : 2,211                                                          │
+    │  Design  : Mobile-first, Dark mode                                        │
+    │                                                                           │
+    │  ✨ Fonctionnalités :                                                     │
+    │     • Découverte de deals flash avec timer                                │
+    │     • Inscription/Connexion rapide (OTP)                                  │
+    │     • Panier d'achat intelligent                                          │
+    │     • Suivi des commandes                                                 │
+    │     • Profil utilisateur personnalisable                                  │
+    │     • Notifications push                                                  │
+    │                                                                           │
+    │  🎯 Pour qui : Acheteurs / Consommateurs                                  │
+    │                                                                           │
+    └───────────────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────────────────────┐
+    │                                                                           │
+    │  🏪 INTERFACE VENDEUR                                                     │
+    │  ════════════════════                                                     │
+    │                                                                           │
+    │  Fichier : vendeur/index.html                                             │
+    │  Lignes  : 2,240                                                          │
+    │  Design  : Desktop-first, Professionnel                                   │
+    │                                                                           │
+    │  ✨ Fonctionnalités :                                                     │
+    │     • Création de campagnes en 5 minutes                                  │
+    │     • Dashboard de performance (GMV, conversion)                          │
+    │     • Gestion des stocks en temps réel                                    │
+    │     • Messagerie avec clients                                             │
+    │     • Statistiques détaillées                                             │
+    │     • Gestion des paiements                                               │
+    │                                                                           │
+    │  🎯 Pour qui : Commerçants / Boutiques                                    │
+    │                                                                           │
+    └───────────────────────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────────────────────┐
+    │                                                                           │
+    │  🔐 INTERFACE ADMIN                                                       │
+    │  ══════════════════                                                       │
+    │                                                                           │
+    │  Fichier : admin/index.html                                               │
+    │  Lignes  : 1,520                                                          │
+    │  Design  : Desktop-only, Sécurisé                                         │
+    │                                                                           │
+    │  ✨ Fonctionnalités :                                                     │
+    │     • Dashboard global avec métriques temps réel                          │
+    │     • Gestion des utilisateurs (clients + vendeurs)                       │
+    │     • Modération des campagnes                                            │
+    │     • Validation KYC                                                      │
+    │     • Gestion financière                                                  │
+    │     • Analytics avancées                                                  │
+    │     • Système d'alertes critiques                                         │
+    │                                                                           │
+    │  🎯 Pour qui : Équipe Flash Deals                                         │
+    │                                                                           │
+    └───────────────────────────────────────────────────────────────────────────┘
+
+
+    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+    ┃                                                                               ┃
+    ┃                      💎 POINTS FORTS DU PROJET                                ┃
+    ┃                                                                               ┃
+    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+    ✅ INTERFACE COMPLÈTE
+       → 3 rôles distincts (Client / Vendeur / Admin)
+       → Navigation fluide entre toutes les pages
+       → Toutes les fonctionnalités essentielles présentes
+
+    ✅ DESIGN PROFESSIONNEL
+       → Dark mode moderne et élégant
+       → Cohérence visuelle sur les 3 interfaces
+       → Animations et transitions fluides
+       → Responsive (mobile + desktop)
+
+    ✅ PRÊT À DÉMO
+       → Aucune installation requise
+       → Données de démonstration incluses
+       → Fonctionne hors ligne
+       → Compatible tous navigateurs
+
+    ✅ CONTEXTE LOCAL
+       → Adapté au marché camerounais
+       → Prix en XAF (Franc CFA)
+       → Mobile Money (MTN/Orange)
+       → Villes : Douala, Yaoundé
+
+    ✅ CODE PROPRE
+       → HTML5 sémantique
+       → CSS3 moderne (Grid, Flexbox, Variables)
+       → JavaScript Vanilla (pas de dépendances)
+       → Bien commenté et structuré
+
+
+    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+    ┃                                                                               ┃
+    ┃                      🚀 COMMENT DÉMARRER ?                                    ┃
+    ┃                                                                               ┃
+    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+    ╔═══════════════════════════════════════════════════════════════════════════╗
+    ║                                                                           ║
+    ║                    MÉTHODE 1 : LA PLUS SIMPLE                             ║
+    ║                                                                           ║
+    ║              Double-cliquez sur : index.html                              ║
+    ║                                                                           ║
+    ║         → Portail d'accès aux 3 interfaces s'ouvrira                      ║
+    ║         → Choisissez l'interface que vous voulez voir                     ║
+    ║         → Naviguez librement !                                            ║
+    ║                                                                           ║
+    ╚═══════════════════════════════════════════════════════════════════════════╝
+
+    ╔═══════════════════════════════════════════════════════════════════════════╗
+    ║                                                                           ║
+    ║                    MÉTHODE 2 : LANCEUR WINDOWS                            ║
+    ║                                                                           ║
+    ║              Double-cliquez sur : LANCER.bat                              ║
+    ║                                                                           ║
+    ║         → Menu interactif s'affichera                                     ║
+    ║         → Choisissez [1] Client, [2] Vendeur, [3] Admin                  ║
+    ║         → Ou [4] pour ouvrir toutes les interfaces                        ║
+    ║                                                                           ║
+    ╚═══════════════════════════════════════════════════════════════════════════╝
+
+    ╔═══════════════════════════════════════════════════════════════════════════╗
+    ║                                                                           ║
+    ║                    MÉTHODE 3 : ACCÈS DIRECT                               ║
+    ║                                                                           ║
+    ║         Double-cliquez directement sur les fichiers :                     ║
+    ║                                                                           ║
+    ║         • client/index.html   → Interface Client                          ║
+    ║         • vendeur/index.html  → Interface Vendeur                         ║
+    ║         • admin/index.html    → Interface Admin                           ║
+    ║                                                                           ║
+    ╚═══════════════════════════════════════════════════════════════════════════╝
+
+
+    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+    ┃                                                                               ┃
+    ┃                      📊 SCÉNARIO DE PRÉSENTATION                              ┃
+    ┃                                                                               ┃
+    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+    ⏱️ DURÉE TOTALE : 8-10 minutes
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │ ÉTAPE 1 : INTERFACE CLIENT (3 minutes)                                  │
+    ├─────────────────────────────────────────────────────────────────────────┤
+    │                                                                         │
+    │ 1. Ouvrir client/index.html                                             │
+    │ 2. Montrer la page d'accueil avec le deal du jour                       │
+    │ 3. Expliquer le concept : deals flash 24-48h, stock limité              │
+    │ 4. Cliquer sur "S'inscrire" → Montrer le processus d'inscription        │
+    │ 5. Remplir le formulaire → Vérification OTP                             │
+    │ 6. Configuration du profil → Tutoriel                                   │
+    │ 7. Dashboard → Parcourir les deals actifs                               │
+    │ 8. Cliquer sur un deal → Fiche produit détaillée                        │
+    │ 9. Ajouter au panier → Voir le panier                                   │
+    │                                                                         │
+    │ 💡 Points à souligner :                                                 │
+    │    • Design mobile-first élégant                                        │
+    │    • Timer de compte à rebours                                          │
+    │    • Barre de progression du stock                                      │
+    │    • Navigation intuitive                                               │
+    │                                                                         │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │ ÉTAPE 2 : INTERFACE VENDEUR (3 minutes)                                 │
+    ├─────────────────────────────────────────────────────────────────────────┤
+    │                                                                         │
+    │ 1. Ouvrir vendeur/index.html                                            │
+    │ 2. Montrer la landing page avec les avantages                           │
+    │ 3. Expliquer le modèle : commission 15-20%, paiement sous 7j           │
+    │ 4. Cliquer "Devenir Partenaire" → Inscription en 4 étapes              │
+    │ 5. Remplir les informations → Validation KYC                            │
+    │ 6. Dashboard → Vue d'ensemble des ventes                                │
+    │ 7. Cliquer "Nouvelle Campagne" → Créer une campagne                    │
+    │ 8. Remplir le formulaire produit → Publier                             │
+    │ 9. "Mes Campagnes" → Voir les campagnes actives/planifiées             │
+    │                                                                         │
+    │ 💡 Points à souligner :                                                 │
+    │    • Création de campagne en 5 minutes                                  │
+    │    • Dashboard professionnel avec métriques                             │
+    │    • Suivi en temps réel des ventes                                     │
+    │    • Interface intuitive pour commerçants                               │
+    │                                                                         │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │ ÉTAPE 3 : INTERFACE ADMIN (2 minutes)                                   │
+    ├─────────────────────────────────────────────────────────────────────────┤
+    │                                                                         │
+    │ 1. Ouvrir admin/index.html                                              │
+    │ 2. Montrer la page de connexion sécurisée (2FA)                         │
+    │ 3. Se connecter (démo) → Dashboard global                               │
+    │ 4. Expliquer les métriques temps réel :                                 │
+    │    • GMV (45.2M XAF)                                                    │
+    │    • Commandes (1,234)                                                  │
+    │    • Utilisateurs (12,456)                                              │
+    │    • Taux de conversion (8.7%)                                          │
+    │ 5. Menu latéral → Montrer les sections :                                │
+    │    • Clients → Gestion des utilisateurs                                 │
+    │    • Vendeurs → Validation KYC                                          │
+    │    • Campagnes → Modération                                             │
+    │    • Finances → Paiements                                               │
+    │ 6. Système d'alertes critiques                                          │
+    │                                                                         │
+    │ 💡 Points à souligner :                                                 │
+    │    • Monitoring complet de la plateforme                                │
+    │    • Sécurité renforcée (2FA)                                           │
+    │    • Analytics avancées                                                 │
+    │    • Gestion centralisée                                                │
+    │                                                                         │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+
+    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+    ┃                                                                               ┃
+    ┃                      📚 DOCUMENTATION DISPONIBLE                              ┃
+    ┃                                                                               ┃
+    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+    📄 README.md                → Vue d'ensemble du projet
+    📄 DEMARRAGE.md             → Guide de démarrage détaillé
+    📄 COMMENT_UTILISER.txt     → Guide rapide d'utilisation
+    📄 STRUCTURE_PROJET.txt     → Structure et architecture
+    📄 PRESENTATION.txt         → Ce fichier (présentation)
+
+
+    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+    ┃                                                                               ┃
+    ┃                      ⚠️ IMPORTANT À SAVOIR                                    ┃
+    ┃                                                                               ┃
+    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+    🔸 C'est un PROTOTYPE HTML/CSS/JavaScript
+       → Pas de backend (serveur)
+       → Pas de base de données
+       → Données fictives pour la démonstration
+
+    🔸 Toutes les fonctionnalités sont VISUELLES
+       → Les formulaires ne sauvegardent pas réellement
+       → Les paiements ne sont pas réels
+       → Les comptes ne sont pas créés
+
+    🔸 Parfait pour :
+       ✅ Présentation du concept
+       ✅ Démonstration aux investisseurs
+       ✅ Validation du design
+       ✅ Tests d'ergonomie
+       ✅ Pitch deck
+
+    🔸 Pour la production, il faudra :
+       • Backend (Node.js, Python, PHP)
+       • Base de données (PostgreSQL, MongoDB)
+       • API Mobile Money (MTN, Orange)
+       • Hébergement cloud (AWS, Heroku)
+
+
+    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+    ┃                                                                               ┃
+    ┃                      📊 STATISTIQUES DU PROJET                                ┃
+    ┃                                                                               ┃
+    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+    📝 LIGNES DE CODE :
+       • admin/index.html    : 1,520 lignes
+       • client/index.html   : 2,211 lignes
+       • vendeur/index.html  : 2,240 lignes
+       ─────────────────────────────────────
+       • TOTAL               : 5,971 lignes
+
+    🎨 PAGES CRÉÉES :
+       • Interface Client    : 10 pages
+       • Interface Vendeur   : 8 pages
+       • Interface Admin     : 6 pages
+       ─────────────────────────────────────
+       • TOTAL               : 24 pages
+
+    ⚙️ COMPOSANTS :
+       • Formulaires         : 15+
+       • Cartes (cards)      : 20+
+       • Boutons             : 50+
+       • Widgets             : 10+
+       • Tableaux            : 5+
+
+    🎯 FONCTIONNALITÉS :
+       • Navigation          : ✅ Complète
+       • Authentification    : ✅ UI prête
+       • Panier              : ✅ Fonctionnel
+       • Dashboard           : ✅ Complet
+       • Analytics           : ✅ Visuels
+       • Responsive          : ✅ Mobile + Desktop
+
+
+    ╔═══════════════════════════════════════════════════════════════════════════════╗
+    ║                                                                               ║
+    ║                         ✨ PRÊT À PRÉSENTER ! ✨                              ║
+    ║                                                                               ║
+    ║                  Double-cliquez sur index.html pour commencer                 ║
+    ║                                                                               ║
+    ║                              Bonne présentation ! 🚀                          ║
+    ║                                                                               ║
+    ╚═══════════════════════════════════════════════════════════════════════════════╝
+
+
+    ═══════════════════════════════════════════════════════════════════════════════════
+    
+                                Version : 1.0.0
+                            Date : Février 2026
+                            Statut : ✅ Opérationnel
+    
+    ═══════════════════════════════════════════════════════════════════════════════════

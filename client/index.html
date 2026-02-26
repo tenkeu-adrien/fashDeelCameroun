@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flash Deals Cameroun - Deals à Prix Cassés</title>
+    
+    <style>
+        /* ============================================
+           VARIABLES & RESET
+           ============================================ */
+        :root {
+            --color-black: #000000;
+            --color-orange: #FF6600;
+            --color-white: #FFFFFF;
+            --color-gray-light: #F5F5F5;
+            --color-gray-medium: #CCCCCC;
+            --color-gray-dark: #666666;
+            --color-green: #00C853;
+            --color-red: #FF3D00;
+            --border-radius: 12px;
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ============================================
+           LAYOUT CONTAINERS
+           ============================================ */
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: var(--color-black);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .header {
+            background-color: var(--color-black);
+            padding: var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .header-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--color-orange);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--color-orange);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background-color: #E65500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-white);
+            border: 2px solid var(--color-white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-white);
+            color: var(--color-black);
+        }
+
+        .btn-block {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+        }
+
+        .btn-success {
+            background-color: var(--color-green);
+            color: var(--color-white);
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-white);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--color-red);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero-section {
+            padding: var(--spacing-lg);
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+        }
+
+        .hero-title {
+            font-size: 28px;
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--color-gray-medium);
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        /* ============================================
+           DEAL CARD
+           ============================================ */
+        .deal-card {
+            background-color: #1a1a1a;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: var(--spacing-md);
+            transition: var(--transition);
+            border: 1px solid #333;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(255, 102, 0, 0.2);
+        }
+
+        .deal-badge {
+            position: absolute;
+            top: var(--spacing-sm);
+            left: var(--spacing-sm);
+            background-color: var(--color-orange);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .deal-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
+            position: relative;
+        }
+
+        .deal-timer {
+            position: absolute;
+            top: var(--spacing-sm);
+            right: var(--spacing-sm);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: var(--color-orange);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+
+        .deal-content {
+            padding: var(--spacing-md);
+        }
+
+        .deal-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .deal-rating {
+            color: #FFD700;
+            font-size: 14px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .deal-price {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .price-original {
+            text-decoration: line-through;
+            color: var(--color-gray-medium);
+            font-size: 16px;
+        }
+
+        .price-current {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--color-orange);
+        }
+
+        .price-discount {
+            background-color: var(--color-red);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .deal-stock {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stock-text {
+            font-size: 14px;
+            color: var(--color-gray-medium);
+            margin-bottom: 4px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #333;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-orange) 0%, var(--color-red) 100%);
+            transition: width 0.3s ease;
+        }
+
+        .deal-info {
+            font-size: 14px;
+            color: var(--color-gray-medium);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .deal-interest {
+            font-size: 13px;
+            color: var(--color-gray-dark);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: var(--spacing-sm);
+        }
+
+        /* ============================================
+           FORMS
+           ============================================ */
+        .form-section {
+            padding: var(--spacing-lg);
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: var(--spacing-sm);
+            text-align: center;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: var(--color-gray-medium);
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--border-radius);
+            border: 2px solid #333;
+            background-color: #1a1a1a;
+            color: var(--color-white);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-orange);
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--border-radius);
+            border: 2px solid #333;
+            background-color: #1a1a1a;
+            color: var(--color-white);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .phone-input-group {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+
+        .country-code {
+            width: 80px;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-xs);
+            margin: var(--spacing-md) 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            font-size: 13px;
+            color: var(--color-gray-medium);
+            line-height: 1.4;
+        }
+
+        .form-divider {
+            text-align: center;
+            margin: var(--spacing-lg) 0;
+            position: relative;
+        }
+
+        .form-divider::before,
+        .form-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background-color: #333;
+        }
+
+        .form-divider::before {
+            left: 0;
+        }
+
+        .form-divider::after {
+            right: 0;
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--border-radius);
+            border: 2px solid #333;
+            background-color: #1a1a1a;
+            color: var(--color-white);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+        }
+
+        .social-btn:hover {
+            border-color: var(--color-orange);
+            background-color: #222;
+        }
+
+        /* ============================================
+           OTP INPUT
+           ============================================ */
+        .otp-container {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .otp-input {
+            width: 60px;
+            height: 60px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px solid #333;
+            border-radius: var(--border-radius);
+            background-color: #1a1a1a;
+            color: var(--color-white);
+        }
+
+        .otp-input:focus {
+            outline: none;
+            border-color: var(--color-orange);
+        }
+
+        /* ============================================
+           SECTIONS
+           ============================================ */
+        .section {
+            padding: var(--spacing-lg) var(--spacing-md);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .section-link {
+            color: var(--color-orange);
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           HOW IT WORKS
+           ============================================ */
+        .steps-container {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .step-card {
+            background-color: #1a1a1a;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            border: 1px solid #333;
+        }
+
+        .step-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 14px;
+            color: var(--color-gray-medium);
+        }
+
+        /* ============================================
+           TESTIMONIALS
+           ============================================ */
+        .testimonials-grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .testimonial-card {
+            background-color: #1a1a1a;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            border: 1px solid #333;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-orange), var(--color-red));
+        }
+
+        .testimonial-info h4 {
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        .testimonial-info p {
+            font-size: 13px;
+            color: var(--color-gray-medium);
+        }
+
+        .testimonial-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--color-gray-light);
+            font-style: italic;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background-color: #0a0a0a;
+            padding: var(--spacing-xl) var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .footer-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-orange);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .footer-links a {
+            color: var(--color-gray-medium);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-orange);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: var(--spacing-md);
+            font-size: 24px;
+        }
+
+        .footer-bottom {
+            margin-top: var(--spacing-xl);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid #333;
+            text-align: center;
+            font-size: 13px;
+            color: var(--color-gray-dark);
+        }
+
+        /* ============================================
+           BOTTOM NAVIGATION
+           ============================================ */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #0a0a0a;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            z-index: 1000;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--color-gray-medium);
+            text-decoration: none;
+            font-size: 12px;
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: var(--color-orange);
+        }
+
+        .nav-icon {
+            font-size: 24px;
+        }
+
+        /* ============================================
+           ONBOARDING SLIDES
+           ============================================ */
+        .onboarding-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100vh;
+            padding: var(--spacing-xl) var(--spacing-lg);
+            text-align: center;
+        }
+
+        .onboarding-illustration {
+            width: 200px;
+            height: 200px;
+            margin: var(--spacing-xl) auto;
+            background: linear-gradient(135deg, var(--color-orange), var(--color-red));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .onboarding-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .onboarding-text {
+            font-size: 16px;
+            color: var(--color-gray-medium);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .slide-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: var(--spacing-lg) 0;
+        }
+
+        .slide-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #333;
+            transition: var(--transition);
+        }
+
+        .slide-indicator.active {
+            width: 24px;
+            border-radius: 4px;
+            background-color: var(--color-orange);
+        }
+
+        /* ============================================
+           PREFERENCES GRID
+           ============================================ */
+        .preferences-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .preference-card {
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .preference-card:hover {
+            border-color: var(--color-orange);
+            background-color: #222;
+        }
+
+        .preference-card.selected {
+            border-color: var(--color-orange);
+            background-color: rgba(255, 102, 0, 0.1);
+        }
+
+        .preference-icon {
+            font-size: 40px;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .preference-label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           CART STYLES
+           ============================================ */
+        .cart-item {
+            background-color: #1a1a1a;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            gap: var(--spacing-md);
+            border: 1px solid #333;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            background-color: #2a2a2a;
+            flex-shrink: 0;
+        }
+
+        .cart-item-content {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--color-orange);
+            margin: var(--spacing-xs) 0;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-xs);
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            background-color: #222;
+            color: var(--color-white);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-value {
+            font-size: 16px;
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .cart-summary {
+            background-color: #1a1a1a;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            border: 1px solid #333;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            font-size: 15px;
+        }
+
+        .summary-row.total {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--color-orange);
+            padding-top: var(--spacing-sm);
+            border-top: 1px solid #333;
+            margin-top: var(--spacing-sm);
+        }
+
+        .savings-badge {
+            background-color: var(--color-green);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin-top: var(--spacing-sm);
+            font-weight: 600;
+        }
+
+        /* ============================================
+           UTILITIES
+           ============================================ */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-orange {
+            color: var(--color-orange);
+        }
+
+        .text-gray {
+            color: var(--color-gray-medium);
+        }
+
+        .mt-sm { margin-top: var(--spacing-sm); }
+        .mt-md { margin-top: var(--spacing-md); }
+        .mt-lg { margin-top: var(--spacing-lg); }
+        .mb-sm { margin-bottom: var(--spacing-sm); }
+        .mb-md { margin-bottom: var(--spacing-md); }
+        .mb-lg { margin-bottom: var(--spacing-lg); }
+
+        .hidden {
+            display: none;
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .slide-up {
+            animation: slideUp 0.4s ease;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 360px) {
+            .deal-price {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .preferences-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .otp-input {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- ============================================
+             PAGE 1: ACCUEIL (AVANT CONNEXION)
+             ============================================ -->
+        <div id="page-home" class="page active">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-logo">🔥 Flash Deals</div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="showPage('page-login')">Se connecter</button>
+                    <button class="btn btn-primary" onclick="showPage('page-signup')">S'inscrire</button>
+                </div>
+            </header>
+
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1 class="hero-title">Deals à Prix Cassés 🔥</h1>
+                <p class="hero-subtitle">Économisez jusqu'à 70% sur vos produits préférés</p>
+
+                <!-- Deal du Jour -->
+                <div class="deal-card">
+                    <div style="position: relative;">
+                        <div class="deal-badge">NOUVEAU</div>
+                        <div class="deal-timer">⏰ 14h 23min</div>
+                        <div class="deal-image" style="background: linear-gradient(to bottom, #FF6600, #000); display: flex; align-items: center; justify-content: center; font-size: 48px;">
+                            📱
+                        </div>
+                    </div>
+                    <div class="deal-content">
+                        <h2 class="deal-title">Samsung Galaxy A54 - Noir 128GB</h2>
+                        <div class="deal-rating">⭐⭐⭐⭐⭐ 4.8/5 (127 avis)</div>
+                        
+                        <div class="deal-price">
+                            <span class="price-original">245 000 XAF</span>
+                            <span class="price-current">145 000 XAF</span>
+                            <span class="price-discount">-41%</span>
+                        </div>
+
+                        <div class="deal-stock">
+                            <p class="stock-text">📦 Plus que 23/50 unités disponibles</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 46%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="deal-info">
+                            🚚 Livraison: 2 000 XAF<br>
+                            📍 Disponible à Douala & Yaoundé
+                        </div>
+
+                        <button class="btn btn-primary btn-block" onclick="showPage('page-signup')">
+                            Je m'inscris pour acheter →
+                        </button>
+
+                        <div class="deal-interest">
+                            ♥️ 234 personnes intéressées
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comment ça marche -->
+            <section class="section" style="background-color: #0a0a0a;">
+                <div class="section-header">
+                    <h2 class="section-title">✅ Comment ça marche</h2>
+                </div>
+                <div class="steps-container">
+                    <div class="step-card">
+                        <div class="step-icon">1️⃣</div>
+                        <div class="step-content">
+                            <h3>Inscription gratuite en 2 min</h3>
+                            <p>Créez votre compte rapidement avec votre numéro</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">2️⃣</div>
+                        <div class="step-content">
+                            <h3>Découvre les deals du jour</h3>
+                            <p>3-5 offres exclusives chaque jour</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">3️⃣</div>
+                        <div class="step-content">
+                            <h3>Achète en toute sécurité</h3>
+                            <p>Paiement Mobile Money 100% sécurisé</p>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-icon">4️⃣</div>
+                        <div class="step-content">
+                            <h3>Reçois chez toi en 24-48h</h3>
+                            <p>Livraison express avec suivi temps réel</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deals de la semaine (aperçu) -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">🔜 Prochains deals</h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                    <div class="deal-card" style="text-align: center; padding: 20px;">
+                        <div style="font-size: 48px; margin-bottom: 12px; filter: blur(8px);">👗</div>
+                        <h3 style="font-size: 15px; margin-bottom: 8px;">Mode Femme</h3>
+                        <div class="price-discount" style="margin-bottom: 8px;">-65%</div>
+                        <p style="font-size: 13px; color: #999;">Dès demain 8h</p>
+                        <button class="btn btn-secondary btn-block mt-md" onclick="showPage('page-signup')">S'inscrire pour voir</button>
+                    </div>
+                    <div class="deal-card" style="text-align: center; padding: 20px;">
+                        <div style="font-size: 48px; margin-bottom: 12px; filter: blur(8px);">🎧</div>
+                        <h3 style="font-size: 15px; margin-bottom: 8px;">Électronique</h3>
+                        <div class="price-discount" style="margin-bottom: 8px;">-50%</div>
+                        <p style="font-size: 13px; color: #999;">Après-demain</p>
+                        <button class="btn btn-secondary btn-block mt-md" onclick="showPage('page-signup')">S'inscrire pour voir</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Témoignages -->
+            <section class="section" style="background-color: #0a0a0a;">
+                <div class="section-header">
+                    <h2 class="section-title">💬 Ils ont flashé</h2>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar"></div>
+                            <div class="testimonial-info">
+                                <h4>Marie K.</h4>
+                                <p>Douala</p>
+                                <div class="deal-rating">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"J'ai économisé 80 000 XAF sur mon iPhone! Livraison ultra rapide et produit conforme. Je recommande!"</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar"></div>
+                            <div class="testimonial-info">
+                                <h4>Jean P.</h4>
+                                <p>Yaoundé</p>
+                                <div class="deal-rating">⭐⭐⭐⭐⭐</div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Excellent service! Les deals sont vraiment incroyables. J'ai déjà commandé 5 fois."</p>
+                    </div>
+                </div>
+                <div class="text-center mt-lg">
+                    <p style="font-size: 18px; font-weight: bold;">Note moyenne: <span class="text-orange">⭐ 4.7/5</span></p>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h3>À propos</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Qui sommes-nous</a></li>
+                            <li><a href="#">Comment ça marche</a></li>
+                            <li><a href="#">Presse</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Support</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Contact</a></li>
+                            <li><a href="#">Politique de retour</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Légal</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">CGV</a></li>
+                            <li><a href="#">Politique de confidentialité</a></li>
+                            <li><a href="#">Mentions légales</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Suivez-nous</h3>
+                        <div class="social-icons">
+                            <a href="#" style="color: #FF6600;">📘</a>
+                            <a href="#" style="color: #FF6600;">📸</a>
+                            <a href="#" style="color: #FF6600;">🎵</a>
+                            <a href="#" style="color: #FF6600;">💬</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2026 Flash Deals Cameroun. Tous droits réservés.</p>
+                    <p style="margin-top: 8px;">Partenaires: Orange Money • MTN Mobile Money • Speedaf</p>
+                </div>
+            </footer>
+        </div>
+
+        <!-- ============================================
+             PAGE 2: INSCRIPTION
+             ============================================ -->
+        <div id="page-signup" class="page">
+            <header class="header">
+                <button class="icon-btn" onclick="showPage('page-home')">← Retour</button>
+                <div class="header-logo">🔥 Flash Deals</div>
+                <div></div>
+            </header>
+
+            <div class="form-section">
+                <h1 class="form-title">📞 Inscription rapide</h1>
+                <p class="form-subtitle">Créez votre compte en 2 minutes</p>
+
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label class="form-label">Numéro de téléphone*</label>
+                        <div class="phone-input-group">
+                            <input type="text" class="form-input country-code" value="+237" readonly>
+                            <input type="tel" class="form-input" placeholder="6 XX XX XX XX" pattern="[0-9]{9}" required>
+                        </div>
+                        <p class="text-gray" style="font-size: 12px; margin-top: 4px;">Format: 6 XX XX XX XX</p>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms" class="checkbox-label">
+                            J'accepte les <a href="#" class="text-orange">Conditions Générales</a> et la <a href="#" class="text-orange">Politique de Confidentialité</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" onclick="event.preventDefault(); showPage('page-otp');">
+                        Recevoir le code par SMS
+                    </button>
+                </form>
+
+                <div class="form-divider">OU</div>
+
+                <button class="social-btn">
+                    <span style="color: #1877F2;">📘</span> Continuer avec Facebook
+                </button>
+                <button class="social-btn">
+                    <span style="color: #DB4437;">🔴</span> Continuer avec Google
+                </button>
+
+                <p class="text-center text-gray mt-lg">
+                    Déjà membre? <a href="#" class="text-orange" onclick="event.preventDefault(); showPage('page-login');">Se connecter</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- ============================================
+             PAGE 3: VÉRIFICATION OTP
+             ============================================ -->
+        <div id="page-otp" class="page">
+            <header class="header">
+                <button class="icon-btn" onclick="showPage('page-signup')">← Retour</button>
+                <div class="header-logo">🔥 Flash Deals</div>
+                <div></div>
+            </header>
+
+            <div class="form-section">
+                <h1 class="form-title">🔐 Code de vérification</h1>
+                <p class="form-subtitle">Nous avons envoyé un code à<br><strong>+237 6 XX XX XX XX</strong> <a href="#" class="text-orange">[Modifier]</a></p>
+
+                <p class="text-center mb-md">Entrez le code à 4 chiffres:</p>
+
+                <div class="otp-container">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                </div>
+
+                <p class="text-center text-gray">
+                    Code expiré? <a href="#" class="text-orange">Renvoyer le code</a> (dans 45s)
+                </p>
+
+                <button class="btn btn-primary btn-block mt-lg" onclick="showPage('page-profile-setup')">
+                    Vérifier
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================================
+             PAGE 4: CONFIGURATION PROFIL
+             ============================================ -->
+        <div id="page-profile-setup" class="page">
+            <header class="header">
+                <button class="icon-btn" onclick="showPage('page-otp')">← Retour</button>
+                <div class="header-logo">🔥 Flash Deals</div>
+                <div></div>
+            </header>
+
+            <div class="form-section">
+                <h1 class="form-title">✨ Finalisez votre profil</h1>
+                <p class="form-subtitle">Quelques informations pour personnaliser votre expérience</p>
+
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Prénom*</label>
+                        <input type="text" class="form-input" placeholder="Antony" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nom*</label>
+                        <input type="text" class="form-input" placeholder="Salako" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email (optionnel)</label>
+                        <input type="email" class="form-input" placeholder="antony@example.com">
+                        <p class="text-gray" style="font-size: 12px; margin-top: 4px;">Pour recevoir les meilleures offres</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Ville*</label>
+                        <select class="form-select" required>
+                            <option value="">Sélectionner</option>
+                            <option value="douala">Douala</option>
+                            <option value="yaounde">Yaoundé</option>
+                            <option value="bafoussam">Bafoussam</option>
+                            <option value="other">Autre...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Quartier/Localisation précise*</label>
+                        <input type="text" class="form-input" placeholder="Ex: Akwa, près de la station Total" required>
+                        <p class="text-gray" style="font-size: 12px; margin-top: 4px;">Pour faciliter la livraison</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">🎁 Code Parrain (optionnel)</label>
+                        <input type="text" class="form-input" placeholder="Entrez le code">
+                        <p class="text-gray" style="font-size: 12px; margin-top: 4px;">Gagnez 2 000 XAF pour votre 1er achat</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-block mt-lg" onclick="event.preventDefault(); showPage('page-onboarding');">
+                        C'est parti! 🚀
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ============================================
+             PAGE 5: ONBOARDING
+             ============================================ -->
+        <div id="page-onboarding" class="page">
+            <div class="onboarding-container">
+                <div>
+                    <div class="onboarding-illustration">🔥</div>
+                    <h1 class="onboarding-title">Bienvenue chez Flash Deals!</h1>
+                    <p class="onboarding-text">Chaque jour, découvrez 3-5 offres exclusives à prix cassés</p>
+                </div>
+
+                <div>
+                    <div class="slide-indicators">
+                        <div class="slide-indicator active"></div>
+                        <div class="slide-indicator"></div>
+                        <div class="slide-indicator"></div>
+                        <div class="slide-indicator"></div>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="showPage('page-onboarding-2')">
+                        Suivant →
+                    </button>
+                    <button class="btn btn-secondary btn-block mt-sm" onclick="showPage('page-dashboard')">
+                        Passer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-onboarding-2" class="page">
+            <div class="onboarding-container">
+                <div>
+                    <div class="onboarding-illustration">⏰</div>
+                    <h1 class="onboarding-title">Limitées dans le temps</h1>
+                    <p class="onboarding-text">Les deals durent 24-72h maximum. Après, c'est terminé!</p>
+                </div>
+
+                <div>
+                    <div class="slide-indicators">
+                        <div class="slide-indicator"></div>
+                        <div class="slide-indicator active"></div>
+                        <div class="slide-indicator"></div>
+                        <div class="slide-indicator"></div>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="showPage('page-onboarding-3')">
+                        Suivant →
+                    </button>
+                    <button class="btn btn-secondary btn-block mt-sm" onclick="showPage('page-onboarding')">
+                        ← Précédent
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-onboarding-3" class="page">
+            <div class="onboarding-container">
+                <div>
+                    <div class="onboarding-illustration">🔔</div>
+                    <h1 class="onboarding-title">Ne ratez rien!</h1>
+                    <p class="onboarding-text">Activez les notifications pour être alerté des nouveaux deals</p>
+                </div>
+
+                <div>
+                    <div class="slide-indicators">
+                        <div class="slide-indicator"></div>
+                        <div class="slide-indicator"></div>
+                        <div class="slide-indicator active"></div>
+                        <div class="slide-indicator"></div>
+                    </div>
+                    <button class="btn btn-success btn-block" onclick="alert('Notifications activées!'); showPage('page-onboarding-4');">
+                        Activer les notifications
+                    </button>
+                    <button class="btn btn-secondary btn-block mt-sm" onclick="showPage('page-onboarding-2')">
+                        ← Précédent
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-onboarding-4" class="page">
+            <div class="form-section">
+                <h1 class="form-title">📍 Choix de préférences</h1>
+                <p class="form-subtitle">Quelles catégories vous intéressent?<br>(Sélection multiple)</p>
+
+                <div class="preferences-grid">
+                    <div class="preference-card" onclick="this.classList.toggle('selected')">
+                        <div class="preference-icon">👗</div>
+                        <div class="preference-label">Mode Femme</div>
+                    </div>
+                    <div class="preference-card" onclick="this.classList.toggle('selected')">
+                        <div class="preference-icon">👔</div>
+                        <div class="preference-label">Mode Homme</div>
+                    </div>
+                    <div class="preference-card selected" onclick="this.classList.toggle('selected')">
+                        <div class="preference-icon">📱</div>
+                        <div class="preference-label">High-Tech</div>
+                    </div>
+                    <div class="preference-card" onclick="this.classList.toggle('selected')">
+                        <div class="preference-icon">🏠</div>
+                        <div class="preference-label">Maison & Déco</div>
+                    </div>
+                    <div class="preference-card" onclick="this.classList.toggle('selected')">
+                        <div class="preference-icon">💄</div>
+                        <div class="preference-label">Beauté</div>
+                    </div>
+                    <div class="preference-card" onclick="this.classList.toggle('selected')">
+                        <div class="preference-icon">⚽</div>
+                        <div class="preference-label">Sports</div>
+                    </div>
+                    <div class="preference-card" onclick="this.classList.toggle('selected')">
+                        <div class="preference-icon">👶</div>
+                        <div class="preference-label">Enfants</div>
+                    </div>
+                    <div class="preference-card" onclick="this.classList.toggle('selected')">
+                        <div class="preference-icon">🎨</div>
+                        <div class="preference-label">Artisanat</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-success btn-block mt-lg" onclick="showPage('page-dashboard')">
+                    Enregistrer mes préférences
+                </button>
+            </div>
+        </div>
+
+        <!-- ============================================
+             PAGE 6: TABLEAU DE BORD (APRÈS CONNEXION)
+             ============================================ -->
+        <div id="page-dashboard" class="page">
+            <header class="header">
+                <button class="icon-btn" onclick="alert('Menu')">☰</button>
+                <div class="header-logo">🔥 Flash Deals</div>
+                <div class="header-actions">
+                    <button class="icon-btn">
+                        🔔
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="icon-btn" onclick="showPage('page-cart')">
+                        🛒
+                        <span class="badge">2</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="section">
+                <h2 style="font-size: 24px; margin-bottom: 4px;">Salut Antony! 👋</h2>
+                <p class="text-gray">📍 Douala, Akwa</p>
+
+                <div style="position: relative; margin: 20px 0;">
+                    <input type="search" class="form-input" placeholder="🔍 Rechercher un deal..." style="padding-left: 40px;">
+                </div>
+            </div>
+
+            <section class="section" style="padding-top: 0;">
+                <div class="section-header">
+                    <h2 class="section-title">⚡ Deals actifs maintenant</h2>
+                    <a href="#" class="section-link">Tout voir →</a>
+                </div>
+
+                <!-- Deal principal -->
+                <div class="deal-card">
+                    <div style="position: relative;">
+                        <div class="deal-badge">NOUVEAU</div>
+                        <div class="deal-timer">⏰ 15h 32min</div>
+                        <div class="deal-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 80px;">
+                            📱
+                        </div>
+                    </div>
+                    <div class="deal-content">
+                        <h2 class="deal-title">iPhone 13 - 128GB Bleu</h2>
+                        <div class="deal-rating">⭐⭐⭐⭐⭐ 4.8/5 (127 avis)</div>
+                        
+                        <div class="deal-price">
+                            <span class="price-original">450 000 XAF</span>
+                            <span class="price-current">285 000 XAF</span>
+                            <span class="price-discount">-37%</span>
+                        </div>
+
+                        <div class="deal-stock">
+                            <p class="stock-text">📦 Plus que 8/50 disponibles</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 84%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="deal-info">
+                            🚚 Livraison: 2 000 XAF<br>
+                            📍 Disponible à Douala & Yaoundé
+                        </div>
+
+                        <button class="btn btn-primary btn-block" onclick="showPage('page-product')">
+                            Je flash! →
+                        </button>
+
+                        <div class="deal-interest">
+                            ♥️ 234 personnes intéressées
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deals compacts (scroll horizontal) -->
+                <div style="display: flex; gap: 12px; overflow-x: auto; padding: 8px 0; margin-top: 16px;">
+                    <div class="deal-card" style="min-width: 200px; flex-shrink: 0;">
+                        <div class="deal-image" style="height: 150px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">
+                            👗
+                        </div>
+                        <div class="deal-content">
+                            <h3 style="font-size: 15px; margin-bottom: 8px;">Robe été élégante</h3>
+                            <div class="deal-price" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+                                <span class="price-original" style="font-size: 14px;">18 000 XAF</span>
+                                <span class="price-current" style="font-size: 18px;">7 500 XAF</span>
+                            </div>
+                            <div class="deal-timer" style="position: static; background: none; padding: 0; margin-top: 8px;">⏰ 3h restantes</div>
+                            <button class="btn btn-secondary btn-block mt-sm" onclick="showPage('page-product')">Voir +</button>
+                        </div>
+                    </div>
+
+                    <div class="deal-card" style="min-width: 200px; flex-shrink: 0;">
+                        <div class="deal-image" style="height: 150px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">
+                            🎧
+                        </div>
+                        <div class="deal-content">
+                            <h3 style="font-size: 15px; margin-bottom: 8px;">Écouteurs Bluetooth</h3>
+                            <div class="deal-price" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+                                <span class="price-original" style="font-size: 14px;">25 000 XAF</span>
+                                <span class="price-current" style="font-size: 18px;">12 000 XAF</span>
+                            </div>
+                            <div class="deal-timer" style="position: static; background: none; padding: 0; margin-top: 8px;">⏰ 23h</div>
+                            <button class="btn btn-secondary btn-block mt-sm" onclick="showPage('page-product')">Voir +</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" style="background-color: #0a0a0a;">
+                <div class="section-header">
+                    <h2 class="section-title">🔜 Prochains deals</h2>
+                </div>
+                <div class="deal-card" style="text-align: center; padding: 32px;">
+                    <div style="font-size: 64px; filter: blur(10px); margin-bottom: 16px;">👗</div>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">🤫 Mystère Mode Femme</h3>
+                    <p style="font-size: 16px; color: var(--color-orange); font-weight: bold; margin-bottom: 8px;">Démarre dans: 14h 23min</p>
+                    <p class="text-gray mb-md">-65% garantis!</p>
+                    <button class="btn btn-primary btn-block">🔔 Me notifier</button>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">🎁 Parrainage</h2>
+                </div>
+                <div style="background: linear-gradient(135deg, var(--color-orange) 0%, var(--color-red) 100%); border-radius: var(--border-radius); padding: 24px; text-align: center;">
+                    <h3 style="font-size: 18px; margin-bottom: 12px;">Invitez vos amis, gagnez ensemble!</h3>
+                    <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; margin: 16px 0; font-size: 24px; font-weight: bold; letter-spacing: 2px;">
+                        ANTONY2026
+                    </div>
+                    <button class="btn btn-block" style="background: white; color: var(--color-orange); margin-bottom: 12px;">COPIER LE CODE</button>
+                    <p style="font-size: 14px; margin-bottom: 8px;">• Votre filleul: 2 000 XAF offerts</p>
+                    <p style="font-size: 14px; margin-bottom: 16px;">• Vous: 2 000 XAF à sa 1ère commande</p>
+                    <p style="font-size: 16px; font-weight: bold;">🎉 3 amis déjà inscrits (6 000 XAF gagnés)</p>
+                    <button class="btn btn-success btn-block mt-md">PARTAGER SUR WHATSAPP</button>
+                </div>
+            </section>
+
+            <div style="height: 80px;"></div>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active" onclick="event.preventDefault(); showPage('page-dashboard')">
+                    <div class="nav-icon">🏠</div>
+                    <div>Accueil</div>
+                </a>
+                <a href="#" class="nav-item" onclick="event.preventDefault();">
+                    <div class="nav-icon">🔥</div>
+                    <div>Deals</div>
+                </a>
+                <a href="#" class="nav-item" onclick="event.preventDefault();">
+                    <div class="nav-icon">♥️</div>
+                    <div>Favoris</div>
+                </a>
+                <a href="#" class="nav-item" onclick="event.preventDefault(); showPage('page-profile');">
+                    <div class="nav-icon">👤</div>
+                    <div>Profil</div>
+                </a>
+            </nav>
+        </div>
+
+        <!-- ============================================
+             PAGE 7: FICHE PRODUIT
+             ============================================ -->
+        <div id="page-product" class="page">
+            <header class="header">
+                <button class="icon-btn" onclick="showPage('page-dashboard')">← Retour</button>
+                <div class="header-logo"></div>
+                <div class="header-actions">
+                    <button class="icon-btn">♥️</button>
+                    <button class="icon-btn">⋮</button>
+                </div>
+            </header>
+
+            <div style="position: relative;">
+                <div class="deal-image" style="height: 400px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 120px;">
+                    📱
+                </div>
+                <div style="position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px;">
+                    <div class="slide-indicator active"></div>
+                    <div class="slide-indicator"></div>
+                    <div class="slide-indicator"></div>
+                    <div class="slide-indicator"></div>
+                    <div class="slide-indicator"></div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(to bottom, var(--color-red), transparent); padding: 12px; text-align: center; font-weight: bold;">
+                -45% | EXPIRE DANS 12h 34min ⏰
+            </div>
+
+            <div class="section">
+                <h1 style="font-size: 22px; margin-bottom: 8px;">📱 Samsung Galaxy A54 5G - 128GB</h1>
+                <p class="text-gray mb-sm">🏷️ Catégorie: Smartphones > Samsung</p>
+                <div class="deal-rating mb-md">⭐⭐⭐⭐⭐ 4.6/5 (89 avis) <a href="#" class="text-orange">Voir avis →</a></div>
+
+                <div class="deal-price mb-md">
+                    <span class="price-original">355 000 XAF</span>
+                    <span class="price-current">195 000 XAF</span>
+                    <span class="price-discount">-45%</span>
+                </div>
+
+                <div style="background-color: #1a1a1a; padding: 16px; border-radius: var(--border-radius); margin-bottom: 16px; border: 1px solid #333;">
+                    <p style="color: var(--color-orange); font-weight: bold; margin-bottom: 8px;">💰 ÉCONOMISEZ 160 000 XAF</p>
+                    <p style="font-size: 14px; margin-bottom: 4px;">🔥 25 personnes regardent en ce moment</p>
+                    <div class="deal-stock mt-sm">
+                        <p class="stock-text">📦 Seulement 12/40 restants</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background-color: #0a3d0a; padding: 12px; border-radius: 8px; margin-bottom: 16px; border: 1px solid var(--color-green);">
+                    <p style="font-size: 14px; margin-bottom: 4px;">✅ Produit neuf avec garantie 12 mois</p>
+                    <p style="font-size: 14px; margin-bottom: 4px;">✅ Vendeur vérifié: TechStore Cameroun ⭐4.8/5</p>
+                    <p style="font-size: 14px;">✅ Satisfait ou remboursé sous 7 jours</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Couleur:</label>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn" style="flex: 1; border: 2px solid #333; background: #1a1a1a;">⚫ Noir</button>
+                        <button class="btn" style="flex: 1; border: 2px solid #333; background: #1a1a1a;">⚪ Blanc</button>
+                        <button class="btn btn-primary" style="flex: 1;">🔵 Bleu</button>
+                        <button class="btn" style="flex: 1; border: 2px solid #333; background: #1a1a1a;">🟣 Violet</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Stockage:</label>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-primary" style="flex: 1;">128GB</button>
+                        <button class="btn" style="flex: 1; border: 2px solid #333; background: #1a1a1a;">256GB (+35K)</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Quantité: <span class="text-gray">(Max 3 par client)</span></label>
+                    <div class="quantity-control">
+                        <button class="quantity-btn">−</button>
+                        <span class="quantity-value">1</span>
+                        <button class="quantity-btn">+</button>
+                    </div>
+                </div>
+
+                <div style="background-color: #1a1a1a; padding: 16px; border-radius: var(--border-radius); margin: 20px 0; border: 1px solid #333;">
+                    <h3 style="font-size: 16px; margin-bottom: 12px;">🚚 LIVRAISON</h3>
+                    <p class="text-gray mb-sm">📍 Votre adresse: Douala, Akwa <a href="#" class="text-orange">[Modifier]</a></p>
+                    
+                    <div style="margin: 12px 0;">
+                        <label style="display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(255, 102, 0, 0.1); border: 2px solid var(--color-orange); border-radius: 8px; cursor: pointer; margin-bottom: 8px;">
+                            <input type="radio" name="delivery" checked>
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold;">Livraison Express (24-48h)</div>
+                                <div style="font-size: 13px; color: var(--color-gray-medium);">📅 Livraison: Mar 22 - Mer 23 Fév</div>
+                            </div>
+                            <div style="font-weight: bold; color: var(--color-orange);">2 000 XAF</div>
+                        </label>
+
+                        <label style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #1a1a1a; border: 2px solid #333; border-radius: 8px; cursor: pointer;">
+                            <input type="radio" name="delivery">
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold;">Retrait en boutique</div>
+                                <div style="font-size: 13px; color: var(--color-gray-medium);">📍 TechStore, Rue des Cocotiers</div>
+                            </div>
+                            <div style="font-weight: bold; color: var(--color-green);">GRATUIT</div>
+                        </label>
+                    </div>
+
+                    <p style="background: rgba(255, 102, 0, 0.1); padding: 8px; border-radius: 6px; font-size: 13px; margin-top: 12px;">
+                        💡 Commandez dans les 2h pour livraison demain!
+                    </p>
+                </div>
+
+                <div style="background-color: #1a1a1a; padding: 16px; border-radius: var(--border-radius); margin: 20px 0; border: 1px solid #333;">
+                    <h3 style="font-size: 16px; margin-bottom: 12px;">💳 MODES DE PAIEMENT</h3>
+                    <p style="font-size: 18px; font-weight: bold; color: var(--color-orange); margin-bottom: 12px;">Prix total: 197 000 XAF</p>
+                    
+                    <label style="display: block; padding: 12px; background: rgba(255, 102, 0, 0.1); border: 2px solid var(--color-orange); border-radius: 8px; cursor: pointer; margin-bottom: 8px;">
+                        <input type="radio" name="payment" checked style="margin-right: 8px;">
+                        <strong>Paiement comptant Mobile Money</strong>
+                        <div style="margin-top: 8px; font-size: 14px; color: var(--color-gray-medium);">Orange Money / MTN Mobile Money</div>
+                    </label>
+
+                    <label style="display: block; padding: 12px; background: #1a1a1a; border: 2px solid #333; border-radius: 8px; cursor: pointer; margin-bottom: 8px;">
+                        <input type="radio" name="payment" style="margin-right: 8px;">
+                        <strong>Paiement fractionné 2x SANS FRAIS</strong>
+                        <div style="margin-top: 8px; font-size: 14px; color: var(--color-gray-medium);">
+                            98 500 XAF aujourd'hui + 98 500 XAF dans 30 jours
+                        </div>
+                    </label>
+
+                    <label style="display: block; padding: 12px; background: #1a1a1a; border: 2px solid #333; border-radius: 8px; cursor: pointer;">
+                        <input type="radio" name="payment" style="margin-right: 8px;">
+                        <strong>Paiement fractionné 4x (+20%)</strong>
+                        <div style="margin-top: 8px; font-size: 14px; color: var(--color-gray-medium);">
+                            59 250 XAF × 4 mensualités = 237 000 XAF total
+                        </div>
+                    </label>
+                </div>
+
+                <button class="btn btn-primary btn-block" style="font-size: 18px;" onclick="showPage('page-cart')">
+                    Ajouter au panier 🛒
+                </button>
+                <button class="btn btn-success btn-block mt-sm" style="font-size: 18px;">
+                    Acheter maintenant
+                </button>
+
+                <div style="margin: 32px 0; border-top: 1px solid #333;"></div>
+
+                <div style="display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto;">
+                    <button class="btn btn-primary" style="flex-shrink: 0;">Détails</button>
+                    <button class="btn" style="flex-shrink: 0; border: 2px solid #333; background: #1a1a1a;">Caractéristiques</button>
+                    <button class="btn" style="flex-shrink: 0; border: 2px solid #333; background: #1a1a1a;">Avis (89)</button>
+                    <button class="btn" style="flex-shrink: 0; border: 2px solid #333; background: #1a1a1a;">Vendeur</button>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 18px; margin-bottom: 12px;">📋 DESCRIPTION</h3>
+                    <p style="line-height: 1.8; color: var(--color-gray-light); margin-bottom: 16px;">
+                        Le Samsung Galaxy A54 5G combine performance et élégance dans un design moderne. 
+                        Équipé d'un écran Super AMOLED 6.4" avec taux de rafraîchissement 120Hz pour une 
+                        expérience visuelle exceptionnelle.
+                    </p>
+
+                    <h4 style="font-size: 16px; margin: 16px 0 8px;">🎁 CONTENU DU COLIS</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 4px;">• 1x Samsung Galaxy A54</li>
+                        <li style="margin-bottom: 4px;">• 1x Chargeur rapide 25W</li>
+                        <li style="margin-bottom: 4px;">• 1x Câble USB-C</li>
+                        <li style="margin-bottom: 4px;">• 1x Outil éjection SIM</li>
+                        <li style="margin-bottom: 4px;">• Guide de démarrage</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="height: 80px;"></div>
+
+            <!-- Footer fixe -->
+            <div style="position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; background-color: #0a0a0a; border-top: 1px solid #333; padding: 12px 16px; display: flex; align-items: center; gap: 12px; z-index: 1000;">
+                <div style="flex: 1;">
+                    <div style="font-size: 20px; font-weight: bold; color: var(--color-orange);">195 000 XAF</div>
+                    <div style="font-size: 12px; color: var(--color-gray-medium);">⏰ 12h 34min</div>
+                </div>
+                <button class="icon-btn" style="font-size: 24px;">♥️</button>
+                <button class="btn btn-primary" onclick="showPage('page-cart')">Ajouter au panier</button>
+            </div>
+        </div>
+
+        <!-- ============================================
+             PAGE 8: PANIER
+             ============================================ -->
+        <div id="page-cart" class="page">
+            <header class="header">
+                <button class="icon-btn" onclick="showPage('page-dashboard')">← Retour</button>
+                <div class="header-logo">Panier (2)</div>
+                <div></div>
+            </header>
+
+            <div class="section">
+                <div class="cart-item">
+                    <div class="cart-item-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 32px;">
+                        📱
+                    </div>
+                    <div class="cart-item-content">
+                        <h3 class="cart-item-title">Samsung Galaxy A54 128GB - Bleu</h3>
+                        <p style="font-size: 13px; color: var(--color-orange); margin-bottom: 4px;">⏰ Expire dans 12h 23min</p>
+                        <div class="cart-item-price">195 000 XAF</div>
+                        <div class="quantity-control">
+                            <button class="quantity-btn">−</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn">+</button>
+                            <button class="icon-btn" style="color: var(--color-red); margin-left: auto;">🗑️</button>
+                        </div>
+                        <p style="font-size: 13px; color: var(--color-gray-medium); margin-top: 8px;">🚚 Livraison: 2 000 XAF</p>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <div class="cart-item-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; font-size: 32px;">
+                        🎧
+                    </div>
+                    <div class="cart-item-content">
+                        <h3 class="cart-item-title">Écouteurs Sony WH-1000 Noir</h3>
+                        <p style="font-size: 13px; color: var(--color-orange); margin-bottom: 4px;">⏰ Expire dans 3h 45min</p>
+                        <div class="cart-item-price">85 000 XAF</div>
+                        <div class="quantity-control">
+                            <button class="quantity-btn">−</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn">+</button>
+                            <button class="icon-btn" style="color: var(--color-red); margin-left: auto;">🗑️</button>
+                        </div>
+                        <p style="font-size: 13px; color: var(--color-gray-medium); margin-top: 8px;">🚚 Livraison: 1 500 XAF</p>
+                    </div>
+                </div>
+
+                <div style="background-color: #1a1a1a; padding: 16px; border-radius: var(--border-radius); margin: 20px 0; border: 1px solid #333;">
+                    <h3 style="font-size: 16px; margin-bottom: 12px;">🎁 CODE PROMO</h3>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" class="form-input" placeholder="Entrez votre code" style="flex: 1;">
+                        <button class="btn btn-primary">Appliquer</button>
+                    </div>
+                    <div style="margin-top: 12px; font-size: 13px;">
+                        <p style="margin-bottom: 4px;">Codes disponibles:</p>
+                        <p style="color: var(--color-gray-medium); margin-bottom: 4px;">• BIENVENUE2026: -5 000 XAF dès 100K</p>
+                        <p style="color: var(--color-green);">• PARRAIN-ANTONY: -2 000 XAF (actif ✓)</p>
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <h3 style="font-size: 18px; margin-bottom: 16px; text-align: center;">RÉCAPITULATIF</h3>
+                    <div class="summary-row">
+                        <span>Sous-total (2 articles)</span>
+                        <span>280 000 XAF</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Livraison</span>
+                        <span>3 500 XAF</span>
+                    </div>
+                    <div class="summary-row" style="color: var(--color-green);">
+                        <span>Code PARRAIN-ANTONY</span>
+                        <span>- 2 000 XAF</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>TOTAL</span>
+                        <span>281 500 XAF</span>
+                    </div>
+                    <div class="savings-badge">
+                        💰 Vous économisez: 243 500 XAF
+                    </div>
+                </div>
+
+                <button class="btn btn-success btn-block mt-lg" style="font-size: 18px;">
+                    Passer la commande →
+                </button>
+
+                <p class="text-center text-gray mt-md">🔒 Paiement 100% sécurisé</p>
+            </div>
+
+            <div style="height: 100px;"></div>
+        </div>
+
+        <!-- ============================================
+             PAGE 9: PROFIL UTILISATEUR
+             ============================================ -->
+        <div id="page-profile" class="page">
+            <header class="header">
+                <button class="icon-btn" onclick="showPage('page-dashboard')">← Retour</button>
+                <div class="header-logo">Mon Profil</div>
+                <div></div>
+            </header>
+
+            <div class="section">
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <div style="width: 100px; height: 100px; margin: 0 auto 16px; border-radius: 50%; background: linear-gradient(135deg, var(--color-orange), var(--color-red)); display: flex; align-items: center; justify-content: center; font-size: 48px;">
+                        👤
+                    </div>
+                    <h2 style="font-size: 24px; margin-bottom: 4px;">Antony Salako</h2>
+                    <p style="color: #FFD700; font-weight: bold; margin-bottom: 4px;">⭐⭐⭐⭐⭐ Membre Gold</p>
+                    <p class="text-gray">📅 Membre depuis Janvier 2026</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px;">
+                    <div style="text-align: center; background: #1a1a1a; padding: 16px; border-radius: var(--border-radius); border: 1px solid #333;">
+                        <div style="font-size: 24px; font-weight: bold; color: var(--color-orange);">12</div>
+                        <div style="font-size: 12px; color: var(--color-gray-medium);">Deals flashés</div>
+                    </div>
+                    <div style="text-align: center; background: #1a1a1a; padding: 16px; border-radius: var(--border-radius); border: 1px solid #333;">
+                        <div style="font-size: 24px; font-weight: bold; color: var(--color-orange);">427K</div>
+                        <div style="font-size: 12px; color: var(--color-gray-medium);">Économisés</div>
+                    </div>
+                    <div style="text-align: center; background: #1a1a1a; padding: 16px; border-radius: var(--border-radius); border: 1px solid #333;">
+                        <div style="font-size: 24px; font-weight: bold; color: var(--color-orange);">3</div>
+                        <div style="font-size: 12px; color: var(--color-gray-medium);">Parrainés</div>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #FFD700, var(--color-orange)); padding: 20px; border-radius: var(--border-radius); margin-bottom: 24px; color: var(--color-black);">
+                    <h3 style="font-size: 16px; font-weight: bold; margin-bottom: 8px;">🏆 VOTRE STATUT: MEMBRE GOLD</h3>
+                    <p style="font-size: 14px; margin-bottom: 12px;">Avantages actifs:</p>
+                    <p style="font-size: 13px; margin-bottom: 4px;">✅ Accès anticipé aux deals (15min)</p>
+                    <p style="font-size: 13px; margin-bottom: 4px;">✅ Frais de livraison réduits (-500 XAF)</p>
+                    <p style="font-size: 13px; margin-bottom: 12px;">✅ Support prioritaire</p>
+                    <p style="font-size: 13px; font-weight: bold;">Prochain niveau: PLATINUM (8 achats restants)</p>
+                    <div class="progress-bar" style="margin-top: 8px;">
+                        <div class="progress-fill" style="width: 60%; background: white;"></div>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 18px; margin-bottom: 16px;">📋 MENU</h3>
+
+                <div style="display: grid; gap: 12px;">
+                    <a href="#" class="deal-card" style="text-decoration: none; padding: 16px; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-size: 24px;">🛍️</div>
+                            <div>
+                                <div style="font-weight: bold;">Mes commandes</div>
+                                <div class="text-gray" style="font-size: 13px;">12 commandes</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 20px;">→</div>
+                    </a>
+
+                    <a href="#" class="deal-card" style="text-decoration: none; padding: 16px; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-size: 24px;">♥️</div>
+                            <div>
+                                <div style="font-weight: bold;">Mes favoris</div>
+                                <div class="text-gray" style="font-size: 13px;">8 produits • 3 actifs</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 20px;">→</div>
+                    </a>
+
+                    <a href="#" class="deal-card" style="text-decoration: none; padding: 16px; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-size: 24px;">🔔</div>
+                            <div>
+                                <div style="font-weight: bold;">Notifications</div>
+                                <div class="text-gray" style="font-size: 13px;">3 non lues</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 20px;">→</div>
+                    </a>
+
+                    <a href="#" class="deal-card" style="text-decoration: none; padding: 16px; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-size: 24px;">📍</div>
+                            <div>
+                                <div style="font-weight: bold;">Mes adresses</div>
+                                <div class="text-gray" style="font-size: 13px;">2 adresses</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 20px;">→</div>
+                    </a>
+
+                    <a href="#" class="deal-card" style="text-decoration: none; padding: 16px; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-size: 24px;">💳</div>
+                            <div>
+                                <div style="font-weight: bold;">Moyens de paiement</div>
+                                <div class="text-gray" style="font-size: 13px;">Orange Money • MTN MoMo</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 20px;">→</div>
+                    </a>
+
+                    <a href="#" class="deal-card" style="text-decoration: none; padding: 16px; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-size: 24px;">🎁</div>
+                            <div>
+                                <div style="font-weight: bold;">Parrainage</div>
+                                <div class="text-gray" style="font-size: 13px;">Code: ANTONY2026 • 6 000 XAF gagnés</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 20px;">→</div>
+                    </a>
+
+                    <a href="#" class="deal-card" style="text-decoration: none; padding: 16px; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-size: 24px;">💰</div>
+                            <div>
+                                <div style="font-weight: bold;">Mon portefeuille</div>
+                                <div style="color: var(--color-green); font-size: 13px;">8 500 XAF disponibles</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 20px;">→</div>
+                    </a>
+
+                    <a href="#" class="deal-card" style="text-decoration: none; padding: 16px; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-size: 24px;">⭐</div>
+                            <div>
+                                <div style="font-weight: bold;">Mes avis</div>
+                                <div class="text-gray" style="font-size: 13px;">7 avis publiés</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 20px;">→</div>
+                    </a>
+
+                    <a href="#" class="deal-card" style="text-decoration: none; padding: 16px; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-size: 24px;">❓</div>
+                            <div>
+                                <div style="font-weight: bold;">Aide & Support</div>
+                                <div class="text-gray" style="font-size: 13px;">FAQ, contact, tutoriels</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 20px;">→</div>
+                    </a>
+
+                    <a href="#" class="deal-card" style="text-decoration: none; padding: 16px; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-size: 24px;">⚙️</div>
+                            <div>
+                                <div style="font-weight: bold;">Paramètres</div>
+                                <div class="text-gray" style="font-size: 13px;">Préférences, sécurité</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 20px;">→</div>
+                    </a>
+                </div>
+
+                <button class="btn" style="width: 100%; margin-top: 24px; background-color: var(--color-red); color: white;" onclick="showPage('page-home')">
+                    🚪 Déconnexion
+                </button>
+            </div>
+
+            <div style="height: 80px;"></div>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item" onclick="event.preventDefault(); showPage('page-dashboard')">
+                    <div class="nav-icon">🏠</div>
+                    <div>Accueil</div>
+                </a>
+                <a href="#" class="nav-item" onclick="event.preventDefault();">
+                    <div class="nav-icon">🔥</div>
+                    <div>Deals</div>
+                </a>
+                <a href="#" class="nav-item" onclick="event.preventDefault();">
+                    <div class="nav-icon">♥️</div>
+                    <div>Favoris</div>
+                </a>
+                <a href="#" class="nav-item active" onclick="event.preventDefault();">
+                    <div class="nav-icon">👤</div>
+                    <div>Profil</div>
+                </a>
+            </nav>
+        </div>
+
+        <!-- ============================================
+             PAGE 10: CONNEXION
+             ============================================ -->
+        <div id="page-login" class="page">
+            <header class="header">
+                <button class="icon-btn" onclick="showPage('page-home')">← Retour</button>
+                <div class="header-logo">🔥 Flash Deals</div>
+                <div></div>
+            </header>
+
+            <div class="form-section">
+                <h1 class="form-title">👋 Bon retour!</h1>
+                <p class="form-subtitle">Connectez-vous à votre compte</p>
+
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Numéro de téléphone</label>
+                        <div class="phone-input-group">
+                            <input type="text" class="form-input country-code" value="+237" readonly>
+                            <input type="tel" class="form-input" placeholder="6 XX XX XX XX" pattern="[0-9]{9}" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" onclick="event.preventDefault(); showPage('page-otp');">
+                        Recevoir le code
+                    </button>
+                </form>
+
+                <div class="form-divider">OU</div>
+
+                <button class="social-btn">
+                    <span style="color: #1877F2;">📘</span> Continuer avec Facebook
+                </button>
+                <button class="social-btn">
+                    <span style="color: #DB4437;">🔴</span> Continuer avec Google
+                </button>
+
+                <p class="text-center text-gray mt-lg">
+                    Pas encore membre? <a href="#" class="text-orange" onclick="event.preventDefault(); showPage('page-signup');">S'inscrire gratuitement</a>
+                </p>
+
+                <p class="text-center text-gray mt-md">
+                    Besoin d'aide? <a href="#" class="text-orange">Contactez-nous</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================
+        // NAVIGATION ENTRE LES PAGES
+        // ============================================
+        function showPage(pageId) {
+            // Masquer toutes les pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Afficher la page demandée
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                // Scroll vers le haut
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // ============================================
+        // AUTO-FOCUS OTP INPUTS
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const otpInputs = document.querySelectorAll('.otp-input');
+            otpInputs.forEach((input, index) => {
+                input.addEventListener('input', function() {
+                    if (this.value.length === 1 && index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                });
+                
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && !this.value && index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+                });
+            });
+        });
+
+        // ============================================
+        // COUNTDOWN TIMER (EXEMPLE)
+        // ============================================
+        function updateTimers() {
+            const timers = document.querySelectorAll('.deal-timer');
+            timers.forEach(timer => {
+                // Logique de countdown à implémenter
+                // Pour la démo, le texte reste statique
+            });
+        }
+
+        // ============================================
+        // QUANTITY CONTROLS
+        // ============================================
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('quantity-btn')) {
+                const control = e.target.parentElement;
+                const valueElement = control.querySelector('.quantity-value');
+                let value = parseInt(valueElement.textContent);
+                
+                if (e.target.textContent === '+' && value < 3) {
+                    value++;
+                } else if (e.target.textContent === '−' && value > 1) {
+                    value--;
+                }
+                
+                valueElement.textContent = value;
+            }
+        });
+
+        // ============================================
+        // CONSOLE MESSAGE
+        // ============================================
+        console.log('🔥 Flash Deals Cameroun - Interface Mobile Ready');
+        console.log('📱 Développé avec HTML5, CSS3, JavaScript Vanilla');
+        console.log('🎨 Design System: Noir #000000, Orange #FF6600, Blanc #FFFFFF');
+    </script>
+</body>
+</html>
+
+
+📋 Instructions pour le développeur
+Structure du code
+HTML5 sémantique avec commentaires clairs
+CSS moderne avec variables CSS pour faciliter la personnalisation
+JavaScript Vanilla pour la navigation et interactions
+Mobile-first responsive design
+Pages incluses
+✅ Page d'accueil (avant connexion)
+✅ Inscription / Onboarding
+✅ Vérification OTP
+✅ Configuration profil
+✅ Tutoriel interactif
+✅ Tableau de bord (après connexion)
+✅ Fiche produit détaillée
+✅ Panier
+✅ Profil utilisateur
+✅ Connexion
+Fonctionnalités implémentées
+✅ Navigation entre pages
+✅ Système d'onglets
+✅ Contrôles de quantité
+✅ Barre de progression
+✅ Badges et notifications
+✅ Cartes de produits
+✅ Formulaires complets
+✅ Auto-focus OTP
+✅ Bottom navigation
+✅ Animations CSS

@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Deals Admin - Back-Office</title>
+    
+    <style>
+        /* ============================================
+           VARIABLES & RESET
+           ============================================ */
+        :root {
+            --color-black: #000000;
+            --color-orange: #FF6600;
+            --color-white: #FFFFFF;
+            --color-gray-light: #F5F5F5;
+            --color-gray-medium: #CCCCCC;
+            --color-gray-dark: #666666;
+            --color-green: #00C853;
+            --color-red: #FF3D00;
+            --color-blue: #2196F3;
+            --color-yellow: #FFC107;
+            --bg-dark: #0a0a0a;
+            --bg-medium: #1a1a1a;
+            --bg-card: #222222;
+            --bg-sidebar: #151515;
+            --border-color: #333333;
+            --border-radius: 8px;
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--color-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================
+           ADMIN LAYOUT
+           ============================================ */
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            padding: var(--spacing-lg);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .sidebar-logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--color-orange);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .sidebar-subtitle {
+            font-size: 11px;
+            color: var(--color-gray-dark);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .menu-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .menu-section-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-gray-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .menu-item {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) var(--spacing-md);
+            color: var(--color-gray-medium);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .menu-link:hover {
+            background-color: var(--bg-medium);
+            color: var(--color-white);
+        }
+
+        .menu-link.active {
+            background-color: var(--color-orange);
+            color: var(--color-white);
+        }
+
+        .menu-icon {
+            font-size: 18px;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            background-color: var(--bg-dark);
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .admin-header {
+            background-color: var(--bg-medium);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--spacing-md) var(--spacing-xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 40px 12px 16px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            color: var(--color-white);
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-orange);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-gray-dark);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-white);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            position: relative;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            background-color: var(--bg-card);
+        }
+
+        .badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background-color: var(--color-red);
+            color: white;
+            border-radius: 10px;
+            padding: 2px 6px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: 8px 12px;
+            background-color: var(--bg-card);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-menu:hover {
+            background-color: #333;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-orange), var(--color-red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* ============================================
+           CONTENT AREA
+           ============================================ */
+        .content-wrapper {
+            padding: var(--spacing-xl);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .page-subtitle {
+            color: var(--color-gray-medium);
+            font-size: 14px;
+        }
+
+        /* ============================================
+           CARDS & WIDGETS
+           ============================================ */
+        .card {
+            background-color: var(--bg-medium);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--border-color);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        /* ============================================
+           METRICS GRID
+           ============================================ */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .metric-card {
+            background-color: var(--bg-medium);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--color-orange), var(--color-red));
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--color-gray-medium);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .metric-change {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .metric-change.positive {
+            color: var(--color-green);
+        }
+
+        .metric-change.negative {
+            color: var(--color-red);
+        }
+
+        /* ============================================
+           ALERTS
+           ============================================ */
+        .alert {
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin-bottom: var(--spacing-md);
+            border-left: 4px solid;
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+        }
+
+        .alert-critical {
+            background-color: rgba(255, 61, 0, 0.1);
+            border-color: var(--color-red);
+        }
+
+        .alert-warning {
+            background-color: rgba(255, 193, 7, 0.1);
+            border-color: var(--color-yellow);
+        }
+
+        .alert-info {
+            background-color: rgba(33, 150, 243, 0.1);
+            border-color: var(--color-blue);
+        }
+
+        .alert-success {
+            background-color: rgba(0, 200, 83, 0.1);
+            border-color: var(--color-green);
+        }
+
+        .alert-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .alert-description {
+            font-size: 14px;
+            color: var(--color-gray-medium);
+        }
+
+        .alert-actions {
+            flex-shrink: 0;
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--color-orange);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background-color: #E65500;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-white);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-orange);
+            color: var(--color-orange);
+        }
+
+        .btn-success {
+            background-color: var(--color-green);
+            color: var(--color-white);
+        }
+
+        .btn-danger {
+            background-color: var(--color-red);
+            color: var(--color-white);
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* ============================================
+           TABLE
+           ============================================ */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table thead {
+            background-color: var(--bg-card);
+        }
+
+        .table th,
+        .table td {
+            padding: var(--spacing-md);
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table th {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--color-gray-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table tbody tr {
+            transition: var(--transition);
+        }
+
+        .table tbody tr:hover {
+            background-color: var(--bg-card);
+        }
+
+        /* ============================================
+           STATUS BADGES
+           ============================================ */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background-color: rgba(0, 200, 83, 0.2);
+            color: var(--color-green);
+        }
+
+        .status-pending {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: var(--color-yellow);
+        }
+
+        .status-inactive {
+            background-color: rgba(102, 102, 102, 0.2);
+            color: var(--color-gray-medium);
+        }
+
+        .status-critical {
+            background-color: rgba(255, 61, 0, 0.2);
+            color: var(--color-red);
+        }
+
+        /* ============================================
+           FORMS
+           ============================================ */
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-dark);
+            color: var(--color-white);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-orange);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* ============================================
+           FILTERS BAR
+           ============================================ */
+        .filters-bar {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background-color: var(--bg-medium);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .filter-label {
+            font-size: 13px;
+            color: var(--color-gray-medium);
+        }
+
+        .filter-select {
+            padding: 8px 12px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            color: var(--color-white);
+            font-size: 13px;
+        }
+
+        /* ============================================
+           CHART CONTAINER
+           ============================================ */
+        .chart-container {
+            background-color: var(--bg-card);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-x: auto;
+            margin: var(--spacing-lg) 0;
+        }
+
+        /* ============================================
+           PROGRESS BAR
+           ============================================ */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-orange), var(--color-red));
+            transition: width 0.3s ease;
+        }
+
+        /* ============================================
+           USER CARD
+           ============================================ */
+        .user-card {
+            background-color: var(--bg-medium);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--border-color);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .user-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .user-id {
+            font-size: 12px;
+            color: var(--color-gray-dark);
+        }
+
+        .user-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+
+        .user-stat {
+            font-size: 13px;
+        }
+
+        .user-stat strong {
+            color: var(--color-orange);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        /* ============================================
+           LOGIN PAGE
+           ============================================ */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a0a00 100%);
+        }
+
+        .login-box {
+            background-color: var(--bg-medium);
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .login-logo-icon {
+            font-size: 48px;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: var(--spacing-xs);
+            text-align: center;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: var(--color-gray-medium);
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        /* ============================================
+           UTILITIES
+           ============================================ */
+        .flex {
+            display: flex;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .flex-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gap-sm { gap: var(--spacing-sm); }
+        .gap-md { gap: var(--spacing-md); }
+        .gap-lg { gap: var(--spacing-lg); }
+
+        .mt-xs { margin-top: var(--spacing-xs); }
+        .mt-sm { margin-top: var(--spacing-sm); }
+        .mt-md { margin-top: var(--spacing-md); }
+        .mt-lg { margin-top: var(--spacing-lg); }
+        .mb-xs { margin-bottom: var(--spacing-xs); }
+        .mb-sm { margin-bottom: var(--spacing-sm); }
+        .mb-md { margin-bottom: var(--spacing-md); }
+        .mb-lg { margin-bottom: var(--spacing-lg); }
+
+        .text-center { text-align: center; }
+        .text-orange { color: var(--color-orange); }
+        .text-green { color: var(--color-green); }
+        .text-red { color: var(--color-red); }
+        .text-gray { color: var(--color-gray-medium); }
+        .text-small { font-size: 12px; }
+
+        .hidden { display: none; }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ============================================
+         PAGE: LOGIN ADMIN
+         ============================================ -->
+    <div id="page-login" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-logo">
+                    <div class="login-logo-icon">🔐</div>
+                    <div class="sidebar-logo">Flash Deals</div>
+                    <div class="sidebar-subtitle">Administration</div>
+                </div>
+
+                <h1 class="login-title">ESPACE ADMINISTRATION</h1>
+                <p class="login-subtitle">Connexion sécurisée</p>
+
+                <form onsubmit="event.preventDefault(); login();">
+                    <div class="form-group">
+                        <label class="form-label">Email administrateur</label>
+                        <input type="email" class="form-input" placeholder="admin@flashdeals.cm" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Mot de passe</label>
+                        <input type="password" class="form-input" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Code 2FA (si activé)</label>
+                        <input type="text" class="form-input" placeholder="000000" maxlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="checkbox">
+                            <span style="font-size: 13px;">Rester connecté (7 jours)</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px;">
+                        SE CONNECTER
+                    </button>
+                </form>
+
+                <div class="text-center mt-lg">
+                    <a href="#" class="text-orange" style="font-size: 13px;">Mot de passe oublié?</a>
+                </div>
+
+                <div class="mt-lg text-center text-small text-gray">
+                    <p>🔒 Connexion sécurisée SSL</p>
+                    <p class="mt-xs">📱 Authentification 2FA requise</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PAGE: DASHBOARD PRINCIPAL
+         ============================================ -->
+    <div id="page-dashboard" class="page">
+        <div class="admin-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-logo">🔥 Flash Deals</div>
+                <div class="sidebar-subtitle">Administration</div>
+
+                <nav class="sidebar-menu">
+                    <div class="menu-section">
+                        <div class="menu-section-title">Principal</div>
+                        <ul>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link active" onclick="event.preventDefault();">
+                                    <span class="menu-icon">📊</span>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-section">
+                        <div class="menu-section-title">Utilisateurs</div>
+                        <ul>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link" onclick="event.preventDefault(); showPage('page-clients');">
+                                    <span class="menu-icon">👥</span>
+                                    <span>Clients</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link" onclick="event.preventDefault(); showPage('page-vendors');">
+                                    <span class="menu-icon">🏪</span>
+                                    <span>Commerçants</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link">
+                                    <span class="menu-icon">👨‍💼</span>
+                                    <span>Administrateurs</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-section">
+                        <div class="menu-section-title">Gestion</div>
+                        <ul>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link" onclick="event.preventDefault(); showPage('page-campaigns');">
+                                    <span class="menu-icon">🔥</span>
+                                    <span>Campagnes</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link" onclick="event.preventDefault(); showPage('page-orders');">
+                                    <span class="menu-icon">📦</span>
+                                    <span>Commandes</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link">
+                                    <span class="menu-icon">🚚</span>
+                                    <span>Logistique</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link" onclick="event.preventDefault(); showPage('page-finances');">
+                                    <span class="menu-icon">💰</span>
+                                    <span>Finances</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-section">
+                        <div class="menu-section-title">Analytics</div>
+                        <ul>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link" onclick="event.preventDefault(); showPage('page-analytics');">
+                                    <span class="menu-icon">📊</span>
+                                    <span>KPIs Plateforme</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link">
+                                    <span class="menu-icon">📈</span>
+                                    <span>Rapports</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-section">
+                        <div class="menu-section-title">Marketing</div>
+                        <ul>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link">
+                                    <span class="menu-icon">📣</span>
+                                    <span>Notifications</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link">
+                                    <span class="menu-icon">📧</span>
+                                    <span>Emails</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link">
+                                    <span class="menu-icon">🎁</span>
+                                    <span>Codes Promo</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-section">
+                        <div class="menu-section-title">Système</div>
+                        <ul>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link">
+                                    <span class="menu-icon">⚙️</span>
+                                    <span>Configuration</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link">
+                                    <span class="menu-icon">🔐</span>
+                                    <span>Sécurité & Logs</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Header -->
+                <header class="admin-header">
+                    <div class="search-bar">
+                        <input type="search" class="search-input" placeholder="🔍 Recherche globale: utilisateur, commande, campagne...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+
+                    <div class="header-actions">
+                        <button class="icon-btn">
+                            🔔
+                            <span class="badge">12</span>
+                        </button>
+                        <button class="icon-btn">⚙️</button>
+                        <div class="user-menu" onclick="showPage('page-login')">
+                            <div class="user-avatar">PK</div>
+                            <div>
+                                <div style="font-size: 13px; font-weight: 600;">Paul Kamga</div>
+                                <div style="font-size: 11px; color: var(--color-gray-dark);">Super Admin</div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Content -->
+                <div class="content-wrapper">
+                    <div class="page-header">
+                        <h1 class="page-title">📊 Tableau de Bord</h1>
+                        <p class="page-subtitle">Vue d'ensemble de la plateforme • Dernière mise à jour: Il y a 5 secondes</p>
+                    </div>
+
+                    <!-- Metrics Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">👥 Visiteurs</div>
+                            <div class="metric-value">12 347</div>
+                            <div class="metric-change positive">+8.3% ↗ vs hier</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">🛒 Ventes</div>
+                            <div class="metric-value">287</div>
+                            <div class="metric-change positive">+12% ↗ vs hier</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">💰 GMV</div>
+                            <div class="metric-value" style="font-size: 24px;">52,3M XAF</div>
+                            <div class="metric-change positive">+15% ↗ vs hier</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">📈 Conversion</div>
+                            <div class="metric-value">11.2%</div>
+                            <div class="metric-change positive">+0.8% ↗ vs hier</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">🔥 Campagnes</div>
+                            <div class="metric-value">8</div>
+                            <div class="metric-change" style="color: var(--color-gray-medium);">actives</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">📦 Commandes</div>
+                            <div class="metric-value">34</div>
+                            <div class="metric-change" style="color: var(--color-yellow);">en cours</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">⭐ Satisfaction</div>
+                            <div class="metric-value">4.7/5</div>
+                            <div class="metric-change positive">96% ✅</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">🚨 Alertes</div>
+                            <div class="metric-value" style="color: var(--color-red);">7</div>
+                            <div class="metric-change" style="color: var(--color-red);">Urgent: 2</div>
+                        </div>
+                    </div>
+
+                    <!-- Critical Alerts -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">🚨 ACTIONS REQUISES (19)</h2>
+                            <button class="btn btn-secondary btn-small">Voir tout</button>
+                        </div>
+
+                        <div class="alert alert-critical">
+                            <div class="alert-icon">🔴</div>
+                            <div class="alert-content">
+                                <div class="alert-title">2 campagnes en attente validation (> 24h)</div>
+                                <div class="alert-description">Des vendeurs attendent la validation de leurs campagnes</div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn btn-danger btn-small" onclick="showPage('page-campaigns')">TRAITER MAINTENANT</button>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-critical">
+                            <div class="alert-icon">🔴</div>
+                            <div class="alert-content">
+                                <div class="alert-title">5 litiges clients à résoudre (> 48h)</div>
+                                <div class="alert-description">Litiges en attente de résolution urgente</div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn btn-danger btn-small" onclick="showPage('page-orders')">VOIR LITIGES</button>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning">
+                            <div class="alert-icon">🟡</div>
+                            <div class="alert-content">
+                                <div class="alert-title">8 nouveaux commerçants à vérifier (KYC)</div>
+                                <div class="alert-description">Validation des documents d'inscription requise</div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn btn-secondary btn-small" onclick="showPage('page-vendors')">VÉRIFIER</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Campaigns -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">🔥 CAMPAGNES ACTIVES MAINTENANT (8)</h2>
+                            <button class="btn btn-secondary btn-small" onclick="showPage('page-campaigns')">Voir tout</button>
+                        </div>
+
+                        <div class="user-card" style="border-left: 4px solid var(--color-green);">
+                            <div class="user-card-header">
+                                <div class="user-info">
+                                    <div class="user-name">🔥 #1 - Samsung Galaxy A54</div>
+                                    <div class="user-id">TechStore Cameroun • ⏰ Expire: 14h 23min</div>
+                                </div>
+                                <div class="status-badge status-active">✅ Performante</div>
+                            </div>
+
+                            <div class="user-stats">
+                                <div class="user-stat">Ventes: <strong>43/50 (86%)</strong></div>
+                                <div class="user-stat">GMV: <strong>8,385M XAF</strong></div>
+                                <div class="user-stat">Vues: <strong>3.2K</strong></div>
+                                <div class="user-stat">Conv: <strong style="color: var(--color-green);">13.4% 🔥</strong></div>
+                            </div>
+
+                            <div class="progress-bar mt-md">
+                                <div class="progress-fill" style="width: 86%;"></div>
+                            </div>
+
+                            <div class="user-actions mt-md">
+                                <button class="btn btn-primary btn-small">📊 Stats live</button>
+                                <button class="btn btn-secondary btn-small">💬 Messages</button>
+                            </div>
+                        </div>
+
+                        <div class="user-card" style="border-left: 4px solid var(--color-yellow);">
+                            <div class="user-card-header">
+                                <div class="user-info">
+                                    <div class="user-name">⚠️ #2 - MacBook Air M1 256GB</div>
+                                    <div class="user-id">TechZone Yaoundé • ⏰ Expire: 8h 45min</div>
+                                </div>
+                                <div class="status-badge status-pending">⚠️ Sous-performante</div>
+                            </div>
+
+                            <div class="user-stats">
+                                <div class="user-stat">Ventes: <strong>5/30 (17%)</strong></div>
+                                <div class="user-stat">GMV: <strong>4,0M XAF</strong></div>
+                                <div class="user-stat">Vues: <strong>892</strong></div>
+                                <div class="user-stat">Conv: <strong style="color: var(--color-yellow);">5.6% ⚠️</strong></div>
+                            </div>
+
+                            <div class="progress-bar mt-md">
+                                <div class="progress-fill" style="width: 17%;"></div>
+                            </div>
+
+                            <div class="alert alert-info mt-md">
+                                <div class="alert-icon">💡</div>
+                                <div class="alert-content">
+                                    <div class="alert-description">Action suggérée: Boost notification recommandé</div>
+                                </div>
+                                <div class="alert-actions">
+                                    <button class="btn btn-primary btn-small">BOOSTER</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">📈 ACTIVITÉ (24 DERNIÈRES HEURES)</h2>
+                        </div>
+                        
+                        <div class="chart-container">
+<pre>Ventes & Visiteurs
+
+3000│                            ╱╲
+    │                          ╱    ╲
+2500│                ╱╲      ╱        ╲
+    │              ╱    ╲  ╱            
+2000│            ╱        ╲╱
+    │          ╱
+1500│        ╱
+    │      ╱
+1000│    ╱
+    │  ╱
+ 500│╱
+   0└────────────────────────────────────
+    0h  4h  8h  12h  16h  20h  24h
+
+━━━ Visiteurs  ─── Ventes
+
+🔥 Pic d'activité: 11h-13h (rush déjeuner)
+📊 Meilleure conversion: 20h-22h (9.8%)</pre>
+                        </div>
+                    </div>
+
+                    <!-- Finances -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">💰 FINANCES DU JOUR</h2>
+                            <button class="btn btn-secondary btn-small" onclick="showPage('page-finances')">Détails</button>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;">
+                            <div>
+                                <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--color-gray-medium);">Revenus Plateforme</h3>
+                                <div style="font-size: 28px; font-weight: bold; color: var(--color-green); margin-bottom: 8px;">791 000 XAF</div>
+                                <div style="font-size: 13px;">
+                                    <div>• Forfaits: 385 000 XAF</div>
+                                    <div>• Livraison: 234 000 XAF</div>
+                                    <div>• Services: 172 000 XAF</div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--color-gray-medium);">Paiements à traiter</h3>
+                                <div style="font-size: 28px; font-weight: bold; color: var(--color-orange); margin-bottom: 8px;">12,4M XAF</div>
+                                <div style="font-size: 13px;">
+                                    <div>• Disponibles (J+7): 23 vendeurs</div>
+                                    <div>• Programmés demain: 15 vendeurs</div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 style="font-size: 14px; margin-bottom: 12px; color: var(--color-gray-medium);">Trésorerie</h3>
+                                <div style="font-size: 28px; font-weight: bold; margin-bottom: 8px;">47,3M XAF</div>
+                                <div style="font-size: 13px; color: var(--color-green);">
+                                    <div>✅ Solde disponible</div>
+                                    <div>Projeté J+30: 89,7M XAF</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ============================================
+         PAGE: GESTION CLIENTS
+         ============================================ -->
+    <div id="page-clients" class="page">
+        <div class="admin-container">
+            <aside class="sidebar">
+                <div class="sidebar-logo">🔥 Flash Deals</div>
+                <div class="sidebar-subtitle">Administration</div>
+                <nav class="sidebar-menu">
+                    <div class="menu-section">
+                        <ul>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link" onclick="event.preventDefault(); showPage('page-dashboard');">
+                                    <span class="menu-icon">📊</span>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="#" class="menu-link active" onclick="event.preventDefault();">
+                                    <span class="menu-icon">👥</span>
+                                    <span>Clients</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+
+            <main class="main-content">
+                <header class="admin-header">
+                    <div class="search-bar">
+                        <input type="search" class="search-input" placeholder="🔍 Recherche: nom, email, téléphone, ID...">
+                    </div>
+                    <div class="header-actions">
+                        <button class="icon-btn">🔔<span class="badge">12</span></button>
+                        <div class="user-menu" onclick="showPage('page-login')">
+                            <div class="user-avatar">PK</div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="content-wrapper">
+                    <div class="page-header flex-between">
+                        <div>
+                            <h1 class="page-title">👥 Gestion Clients</h1>
+                            <p class="page-subtitle">Total: 127 834 clients • Actifs (30j): 45 678 (35.7%)</p>
+                        </div>
+                        <div class="flex gap-md">
+                            <button class="btn btn-secondary">📤 Exporter</button>
+                            <button class="btn btn-primary">+ Créer Client</button>
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <span class="filter-label">Status:</span>
+                            <select class="filter-select">
+                                <option>Tous</option>
+                                <option>Actifs</option>
+                                <option>Inactifs</option>
+                                <option>Suspendus</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <span class="filter-label">Ville:</span>
+                            <select class="filter-select">
+                                <option>Toutes</option>
+                                <option>Douala</option>
+                                <option>Yaoundé</option>
+                                <option>Bafoussam</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <span class="filter-label">Segment:</span>
+                            <select class="filter-select">
+                                <option>Tous</option>
+                                <option>VIP</option>
+                                <option>Réguliers</option>
+                                <option>Inactifs</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Clients List -->
+                    <div class="user-card">
+                        <div class="user-card-header">
+                            <div class="user-info">
+                                <div class="user-name">👤 Marie Ngom</div>
+                                <div class="user-id">#USR-234567</div>
+                                <div class="mt-xs">
+                                    <span class="status-badge status-active">⭐⭐⭐⭐⭐ Cliente VIP Gold</span>
+                                </div>
+                            </div>
+                            <div class="status-badge status-active">✅ Active • 🟢 En ligne</div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 16px 0; padding: 16px; background: var(--bg-card); border-radius: 8px;">
+                            <div>
+                                <div class="text-gray text-small">📧 Email</div>
+                                <div style="font-size: 14px;">marie.ngom@email.cm</div>
+                            </div>
+                            <div>
+                                <div class="text-gray text-small">📞 Téléphone</div>
+                                <div style="font-size: 14px;">+237 6 XX XX XX XX</div>
+                            </div>
+                            <div>
+                                <div class="text-gray text-small">📍 Ville</div>
+                                <div style="font-size: 14px;">Douala, Akwa</div>
+                            </div>
+                            <div>
+                                <div class="text-gray text-small">📅 Inscrite</div>
+                                <div style="font-size: 14px;">15 Jan 2026 (36j)</div>
+                            </div>
+                        </div>
+
+                        <div class="user-stats">
+                            <div class="user-stat">Commandes: <strong>12</strong></div>
+                            <div class="user-stat">GMV: <strong>2,34M XAF</strong></div>
+                            <div class="user-stat">Panier moyen: <strong>195 000 XAF</strong></div>
+                            <div class="user-stat">Taux retour: <strong style="color: var(--color-green);">0% ✅</strong></div>
+                            <div class="user-stat">Avis donnés: <strong>8 (4.8/5)</strong></div>
+                            <div class="user-stat">Parrainages: <strong>3 filleuls</strong></div>
+                        </div>
+
+                        <div class="user-actions mt-md">
+                            <button class="btn btn-primary btn-small">👁️ Voir Profil</button>
+                            <button class="btn btn-secondary btn-small">💬 Contacter</button>
+                            <button class="btn btn-secondary btn-small">📊 Historique</button>
+                            <button class="btn btn-secondary btn-small">✏️ Modifier</button>
+                            <button class="btn btn-danger btn-small">⚠️ Suspendre</button>
+                        </div>
+                    </div>
+
+                    <div class="user-card" style="border-left: 4px solid var(--color-yellow);">
+                        <div class="user-card-header">
+                            <div class="user-info">
+                                <div class="user-name">👤 Paul Kamdem</div>
+                                <div class="user-id">#USR-198234</div>
+                                <div class="mt-xs">
+                                    <span class="status-badge status-pending">⚠️ Client à Risque (Inactif 45j)</span>
+                                </div>
+                            </div>
+                            <div class="status-badge status-inactive">⚠️ Inactif</div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 16px 0;">
+                            <div class="user-stat">Inscrit: <strong>5 Déc 2025 (77j)</strong></div>
+                            <div class="user-stat">Dernière activité: <strong style="color: var(--color-yellow);">Il y a 45 jours ⚠️</strong></div>
+                            <div class="user-stat">Commandes: <strong>2 (380K XAF)</strong></div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <div class="alert-icon">💡</div>
+                            <div class="alert-content">
+                                <div class="alert-title">Actions suggérées</div>
+                                <div class="alert-description">• Envoyer campagne réactivation<br>• Offrir code promo -10%</div>
+                            </div>
+                            <div class="alert-actions flex gap-sm">
+                                <button class="btn btn-primary btn-small">📧 Campagne Réactivation</button>
+                                <button class="btn btn-secondary btn-small">🎁 Offrir Promo</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Continuer avec les autres pages... -->
+
+    <script>
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function login() {
+            // Simulation login
+            showPage('page-dashboard');
+        }
+
+        // ============================================
+        // REAL-TIME UPDATES SIMULATION
+        // ============================================
+        function updateMetrics() {
+            // Simuler des mises à jour temps réel
+            console.log('Metrics updated');
+        }
+
+        // Update every 5 seconds
+        setInterval(updateMetrics, 5000);
+
+        // ============================================
+        // CONSOLE
+        // ============================================
+        console.log('🔐 Flash Deals Admin - Back-Office Ready');
+        console.log('📊 Dashboard administrateur avec monitoring temps réel');
+        console.log('🔒 Accès sécurisé avec 2FA requis');
+    </script>
+</body>
+</html>

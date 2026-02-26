@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Deals Cameroun - Portail d'Accès</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a0a00 100%);
+            color: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #FF6600, #FF3D00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #CCCCCC;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 2px solid #333;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #FF6600;
+            box-shadow: 0 12px 40px rgba(255, 102, 0, 0.3);
+        }
+
+        .card-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .card-description {
+            font-size: 16px;
+            color: #CCCCCC;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .card-button {
+            background-color: #FF6600;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .card:hover .card-button {
+            background-color: #E65500;
+            transform: scale(1.05);
+        }
+
+        .features {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .features h2 {
+            font-size: 32px;
+            margin-bottom: 32px;
+            text-align: center;
+            color: #FF6600;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        .feature-text h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .feature-text p {
+            font-size: 14px;
+            color: #CCCCCC;
+            line-height: 1.5;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #CCCCCC;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #FF6600;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🔥</div>
+            <h1>Flash Deals Cameroun</h1>
+            <p class="subtitle">Plateforme E-commerce de Deals Flash</p>
+        </div>
+
+        <div class="cards-grid">
+            <a href="client/index.html" class="card">
+                <div class="card-icon">📱</div>
+                <h2 class="card-title">Interface Client</h2>
+                <p class="card-description">
+                    Découvrez des deals à prix cassés avec des réductions jusqu'à -70%.
+                    Achetez vos produits préférés en quelques clics.
+                </p>
+                <div class="card-button">Accéder →</div>
+            </a>
+
+            <a href="vendeur/index.html" class="card">
+                <div class="card-icon">🏪</div>
+                <h2 class="card-title">Interface Vendeur</h2>
+                <p class="card-description">
+                    Créez des campagnes flash pour écouler vos stocks rapidement.
+                    Boostez vos ventes en 24-48h.
+                </p>
+                <div class="card-button">Accéder →</div>
+            </a>
+
+            <a href="admin/index.html" class="card">
+                <div class="card-icon">🔐</div>
+                <h2 class="card-title">Interface Admin</h2>
+                <p class="card-description">
+                    Gérez la plateforme, modérez les campagnes et suivez les performances
+                    en temps réel.
+                </p>
+                <div class="card-button">Accéder →</div>
+            </a>
+        </div>
+
+        <div class="features">
+            <h2>✨ Fonctionnalités Principales</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-text">
+                        <h3>Deals Flash 24-48h</h3>
+                        <p>Campagnes limitées dans le temps avec stock visible en temps réel</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-text">
+                        <h3>Réductions Massives</h3>
+                        <p>Économisez jusqu'à 70% sur vos produits préférés</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-text">
+                        <h3>Dashboard Vendeur</h3>
+                        <p>Suivez vos ventes et performances en temps réel</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🚚</div>
+                    <div class="feature-text">
+                        <h3>Livraison Rapide</h3>
+                        <p>Livraison à Douala et Yaoundé sous 24-48h</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-text">
+                        <h3>Mobile Money</h3>
+                        <p>Paiement sécurisé via MTN et Orange Money</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-text">
+                        <h3>Sécurisé</h3>
+                        <p>Transactions protégées et données cryptées</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-links">
+                <a href="README.md">📖 Documentation</a>
+                <a href="DEMARRAGE.md">🚀 Guide de démarrage</a>
+                <a href="#">💡 À propos</a>
+                <a href="#">📞 Contact</a>
+            </div>
+            <p>© 2026 Flash Deals Cameroun - Tous droits réservés</p>
+            <p style="margin-top: 8px; font-size: 12px;">Version 1.0.0 - Prototype de démonstration</p>
+        </div>
+    </div>
+
+    <script>
+        console.log('🔥 Flash Deals Cameroun - Portail d\'Accès');
+        console.log('📱 Client | 🏪 Vendeur | 🔐 Admin');
+        console.log('Cliquez sur une carte pour accéder à l\'interface');
+    </script>
+</body>
+</html>
